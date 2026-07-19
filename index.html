@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BENABDALLAH Mohammed Ibrahim | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="img/logo.png" alt="BMI Logo" class="main-logo">
+                <span class="logo-text">BMI.</span>
+            </div>
+            <div class="nav-actions">
+                <ul class="nav-links">
+                    <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <div class="lang-switcher">
+                    <select id="languageSelect" aria-label="Select language">
+                        <option value="en">English</option>
+                        <option value="de">Deutsch</option>
+                        <option value="fr">Français</option>
+                        <option value="ar">العربية</option>
+                        <option value="ja">日本語</option>
+                        <option value="zh">中文</option>
+                        <option value="ko">한국어</option>
+                        <option value="es">Español</option>
+                        <option value="pt">Português</option>
+                        <option value="it">Italiano</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content reveal">
+            <h1><span data-i18n="hero.greeting">Hi, I'm</span> <span class="highlight" data-i18n="hero.name">BENABDALLAH Mohammed Ibrahim</span></h1>
+            <p data-i18n="hero.subtitle">Software Engineer & Robotics Specialist</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn-primary" data-i18n="hero.btnProjects">View My Work</a>
+                <a href="#contact" class="btn-secondary" data-i18n="hero.btnContact">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container reveal">
+            <h2 class="section-title" data-i18n="about.title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p data-i18n="about.description">As an Automation Engineer graduated from the Higher School of Applied Sciences, Tlemcen, I specialize in control systems, dynamic modeling, and industrial regulation. While automation is my core profession, software development is a personal passion of mine. This synergy between control theory and coding allows me to efficiently leverage advanced tools like MATLAB for system optimization and Webots for building and analyzing robotic simulations. Committed to technical excellence and precision, I also take pride in delivering top-tier documentation and reports, beautifully crafted using LaTeX. I am always eager to take on new challenges in the automation field, bringing innovative designs from mathematical concepts to deployment-ready simulations.</p>
+                    <div class="skills-grid">
+                        <div class="skill-item"><i class="fas fa-code"></i><span data-i18n="skills.react">React Native & Expo</span></div>
+                        <div class="skill-item"><i class="fas fa-microchip"></i><span data-i18n="skills.embedded">Embedded Systems</span></div>
+                        <div class="skill-item"><i class="fas fa-robot"></i><span data-i18n="skills.robotics">Robotics & Webots</span></div>
+                        <div class="skill-item"><i class="fas fa-wave-square"></i><span data-i18n="skills.control">Control Systems</span></div>
+                        <div class="skill-item"><i class="fas fa-laptop-code"></i><span data-i18n="skills.languages">Python & C++</span></div>
+                        <div class="skill-item"><i class="fas fa-mobile-alt"></i><span data-i18n="skills.mobile">Mobile App Dev</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container reveal">
+            <h2 class="section-title" data-i18n="projects.title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-gallery">
+                        <img src="img/tourapp1.png" alt="TourApp Screen 1" class="gallery-img active">
+                        <img src="img/tourapp2.png" alt="TourApp Screen 2" class="gallery-img">
+                        <img src="img/tourapp3.png" alt="TourApp Screen 3" class="gallery-img">
+                        <div class="gallery-dots">
+                            <span class="dot active" onclick="currentSlide(0)"></span>
+                            <span class="dot" onclick="currentSlide(1)"></span>
+                            <span class="dot" onclick="currentSlide(2)"></span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="projects.tourapp.title">TourApp</h3>
+                        <p data-i18n="projects.tourapp.description">A modern travel companion app developed using <strong>React Native and Expo</strong>. It provides an intuitive interface for tourists to explore and navigate local destinations seamlessly.</p>
+                        <div class="tags">
+                            <span data-i18n="projects.tourapp.tag1">React Native</span>
+                            <span data-i18n="projects.tourapp.tag2">Expo</span>
+                            <span data-i18n="projects.tourapp.tag3">UI/UX</span>
+                        </div>
+                        <a href="https://tourapp2026.netlify.app/" target="_blank" class="project-link" data-i18n="projects.tourapp.link">Visit Site / Download</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="img/webots_sim.png" alt="Webots Simulation">
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="projects.webots.title">Webots Simulation</h3>
+                        <p data-i18n="projects.webots.description">Developed a high-fidelity robotic simulation in Webots, focusing on autonomous navigation and sensor integration for complex environments.</p>
+                        <div class="tags">
+                            <span data-i18n="projects.webots.tag1">Webots</span>
+                            <span data-i18n="projects.webots.tag2">Simulation</span>
+                            <span data-i18n="projects.webots.tag3">C++</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="img/robot_hc05.png" alt="Robot HC-05 Project">
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="projects.hc05.title">Bluetooth Robot HC-05</h3>
+                        <p data-i18n="projects.hc05.description">Designed and programmed a remote-controlled robot using Arduino and HC-05 Bluetooth module for precise wireless movement and control.</p>
+                        <div class="tags">
+                            <span data-i18n="projects.hc05.tag1">Embedded Systems</span>
+                            <span data-i18n="projects.hc05.tag2">Arduino</span>
+                            <span data-i18n="projects.hc05.tag3">Robotics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="img/simulink_dc.png" alt="Simulink DC Motor Project">
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="projects.dc.title">DC Motor Control</h3>
+                        <p data-i18n="projects.dc.description">Advanced control system design for DC motors using Simulink, optimizing for stability and precise response times.</p>
+                        <div class="tags">
+                            <span data-i18n="projects.dc.tag1">Simulink</span>
+                            <span data-i18n="projects.dc.tag2">Control Systems</span>
+                            <span data-i18n="projects.dc.tag3">MATLAB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container reveal">
+            <h2 class="section-title" data-i18n="contact.title">Contact Me</h2>
+            <div class="contact-container">
+               <div class="contact-info">
+    <p>
+        <a href="mailto:mohammedibra225@gmail.com" target="_blank">
+            <i class="fas fa-envelope"></i> mohammedibra225@gmail.com
+        </a>
+    </p>
+    <p>
+        <a href="https://www.linkedin.com/in/mohammed-ibrahim-benabdallah-ab4924293/" target="_blank">
+            <i class="fab fa-linkedin"></i> Mohammed Ibrahim Benabdallah
+        </a>
+    </p>
+    <p>
+        <a href="https://github.com/mohammedibra225-stack" target="_blank">
+            <i class="fab fa-github"></i> mohammedibra225-stack
+        </a>
+    </p>
+</div>
+                <form class="contact-form" id="contactForm">
+    <input type="text" id="from_name" data-i18n="contact.form.name" data-i18n-attr="placeholder" placeholder="Name" required>
+    <input type="email" id="from_email" data-i18n="contact.form.email" data-i18n-attr="placeholder" placeholder="Email" required>
+    <textarea id="message" data-i18n="contact.form.message" data-i18n-attr="placeholder" placeholder="Message" rows="5" required></textarea>
+    <button type="submit" class="btn-primary" id="submitBtn" data-i18n="contact.form.submit">Send Message</button>
+    <p id="form-status" style="text-align:center; margin-top:1rem;" data-i18n="contact.form.status"></p>
+</form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer.text">&copy; 2026 BENABDALLAH Mohammed Ibrahim. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js">
+    
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</body>
+</html>
