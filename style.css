@@ -228,25 +228,24 @@ nav {
     gap: 1.5rem;
 }
 
-/* Skills banner carousel */
 .skills-banner {
     padding: 6rem 2rem;
     background: rgba(15, 23, 42, 0.95);
 }
 
-.skills-banner .logo-slider {
+.logo-slider {
     overflow: hidden;
     margin-top: 3rem;
 }
 
-.skills-banner .logo-track {
+.logo-track {
     display: flex;
     gap: 1rem;
     align-items: center;
-    animation: logoScroll 30s linear infinite;
+    animation: logoScroll 12s linear infinite;
 }
 
-.skills-banner .logo-item {
+.logo-item {
     min-width: 220px;
     flex: 0 0 auto;
     display: flex;
@@ -259,22 +258,31 @@ nav {
     transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
-.skills-banner .logo-item:hover {
+.logo-item:hover {
     transform: translateY(-4px);
     border-color: var(--primary-color);
     background: rgba(30, 41, 59, 0.98);
 }
 
-.skills-banner .logo-item img {
-    width: 38px;
+.logo-item i,
+.logo-item img {
+    width: 56px;
     height: auto;
-    filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.25));
 }
 
-.skills-banner .logo-item span {
+.logo-item span {
     color: var(--text-light);
     font-size: 0.95rem;
     white-space: nowrap;
+}
+/* Style des icônes Devicon dans le slider */
+.logo-item i {
+  font-size: 3rem;
+  transition: transform 0.3s ease;
+}
+
+.logo-item:hover i {
+  transform: scale(1.2);
 }
 
 @keyframes logoScroll {
@@ -317,15 +325,6 @@ nav {
     transform: translateY(-5px) !important;
     background: rgba(30, 41, 59, 0.9);
     border-color: var(--primary-color);
-}
-/* Style des icônes Devicon dans le slider */
-.logo-item i {
-  font-size: 3rem;
-  transition: transform 0.3s ease;
-}
-
-.logo-item:hover i {
-  transform: scale(1.2);
 }
 
 /* Projects Section */
