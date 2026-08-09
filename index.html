@@ -44,6 +44,9 @@
     </nav>
 
     <section id="home" class="hero">
+        <!-- Fond animé "réseau tech" : ancré à droite, dégradé vers la gauche (mask CSS) -->
+        <div class="hero-network" id="heroNetwork" aria-hidden="true"></div>
+
         <div class="hero-content reveal">
             <h1><span data-i18n="hero.greeting">Hi, I'm</span> <span class="highlight" data-i18n="hero.name">BENABDALLAH Mohammed Ibrahim</span></h1>
             <p data-i18n="hero.subtitle">Software Engineer & Robotics Specialist</p>
@@ -77,7 +80,7 @@
     <section id="skills" class="skills-banner">
         <div class="container">
             <h2 class="section-title" data-i18n="skillsBanner.title">Compétences & Technologies</h2>
-            
+
             <div class="logo-slider">
                 <div class="logo-track">
                     <!-- SÉRIE 1 -->
@@ -223,6 +226,7 @@
         <p data-i18n="footer.text">&copy; 2026 BENABDALLAH Mohammed Ibrahim. All rights reserved.</p>
     </footer>
 
+    <script src="hero-network.js"></script>
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </body>
