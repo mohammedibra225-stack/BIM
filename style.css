@@ -127,6 +127,33 @@ nav {
     padding: 0 1rem;
     opacity: 1 !important;
     transform: none !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Network canvas background, anchored right, fading toward the left */
+.hero-network {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 65%;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    opacity: 0.85;
+}
+
+.hero-network canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-content h1 {
@@ -553,4 +580,5 @@ section {
     .nav-links { display: none; }
     .hero-content h1 { font-size: 2.5rem; }
     .hero-btns { flex-direction: column; }
+    .hero-network { width: 100%; opacity: 0.5; }
 }
