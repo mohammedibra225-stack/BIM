@@ -452,3 +452,100 @@ ${message}`;
     window.location.href = whatsappUrl;
     document.getElementById('contactForm').reset();
 });
+
+// ===================================================================
+// Hero Network Background
+// Animation canvas de particules connectées (style "tech network"),
+// ancrée à droite du hero et dégradée vers la gauche via un mask CSS.
+// 100% généré, aucune image externe requise.
+// ===================================================================
+(function () {
+    const wrapper = document.getElementById('heroNetwork');
+    if (!wrapper) return;
+
+    const canvas = document.createElement('canvas');
+    wrapper.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    let width, height, dpr;
+    let particles = [];
+
+    const CYAN = '0, 210, 255';
+    const BLUE = '58, 123, 213';
+    const PARTICLE_COUNT_BASE = 70; // scaled by area
+    const LINK_DIST = 140;
+
+    function resize() {
+        dpr = window.devicePixelRatio || 1;
+        width = wrapper.clientWidth;
+        height = wrapper.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles();
+    }
+
+    function initParticles() {
+        const count = Math.round((width * height) / (1600 * 1600 / PARTICLE_COUNT_BASE));
+        particles = [];
+        for (let i = 0; i < Math.max(count, 24); i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: (Math.random() - 0.5) * 0.25,
+                r: Math.random() * 1.8 + 0.6,
+                hue: Math.random() > 0.78 ? BLUE : CYAN
+            });
+        }
+    }
+
+    function step() {
+        ctx.clearRect(0, 0, width, height);
+
+        // update
+        for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+        }
+
+        // links
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const a = particles[i], b = particles[j];
+                const dx = a.x - b.x, dy = a.y - b.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < LINK_DIST) {
+                    const alpha = (1 - dist / LINK_DIST) * 0.5;
+                    ctx.strokeStyle = `rgba(${CYAN}, ${alpha})`;
+                    ctx.lineWidth = 0.6;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // nodes
+        for (const p of particles) {
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(${p.hue}, 0.9)`;
+            ctx.shadowColor = `rgba(${p.hue}, 0.9)`;
+            ctx.shadowBlur = 6;
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        requestAnimationFrame(step);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(step);
+})();
