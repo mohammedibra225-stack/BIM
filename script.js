@@ -251,6 +251,26 @@ const translations = {
     }
 };
 
+function applyTranslationToElement(element, value) {
+    const attr = element.getAttribute('data-i18n-attr');
+
+    if (attr) {
+        if (attr === 'placeholder') {
+            element.placeholder = value;
+        } else {
+            element.setAttribute(attr, value);
+        }
+        return;
+    }
+
+    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+        element.value = '';
+        return;
+    }
+
+    element.textContent = value;
+}
+
 // Fonction de mise à jour dynamique des traductions dans la page
 function setLanguage(lang) {
     const selectedTrans = translations[lang] || translations.en;
@@ -269,13 +289,8 @@ function setLanguage(lang) {
             if (value) value = value[k];
         });
 
-        if (value) {
-            const attr = element.getAttribute('data-i18n-attr');
-            if (attr) {
-                element.setAttribute(attr, value);
-            } else {
-                element.textContent = value;
-            }
+        if (value !== undefined) {
+            applyTranslationToElement(element, value);
         }
     });
 }
@@ -302,16 +317,15 @@ function applyTranslations(lang = 'en') {
 
     document.querySelectorAll('[data-i18n]').forEach((element) => {
         const value = getNestedValue(languageData, element.getAttribute('data-i18n'));
-        if (value) {
-            element.textContent = value;
+        if (value !== undefined) {
+            applyTranslationToElement(element, value);
         }
     });
 
     document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
-        const attr = element.getAttribute('data-i18n-attr');
         const value = getNestedValue(languageData, element.getAttribute('data-i18n'));
-        if (value) {
-            element.setAttribute(attr, value);
+        if (value !== undefined) {
+            applyTranslationToElement(element, value);
         }
     });
 
@@ -453,12 +467,6 @@ ${message}`;
     document.getElementById('contactForm').reset();
 });
 
-// ===================================================================
-// Hero Network Background
-// Animation canvas de particules connectées (style "tech network"),
-// ancrée à droite du hero et dégradée vers la gauche via un mask CSS.
-// 100% généré, aucune image externe requise.
-// ===================================================================
 (function () {
     const wrapper = document.getElementById('heroNetwork');
     if (!wrapper) return;
@@ -538,6 +546,140 @@ ${message}`;
             ctx.shadowColor = `rgba(${p.hue}, 0.9)`;
             ctx.shadowBlur = 6;
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        requestAnimationFrame(step);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(step);
+})();
+
+// ===================================================================
+// Skills Circuit Background
+// Fond animé "circuit imprimé" (PCB) pour la section Compétences &
+// Technologies : grille de lignes avec des impulsions lumineuses qui
+// voyagent le long des traces, et des nœuds pulsants aux jonctions.
+// 100% généré, thème cohérent avec le profil "automatisme / PLC".
+// ===================================================================
+(function () {
+    const wrapper = document.getElementById('skillsCircuit');
+    if (!wrapper) return;
+
+    const canvas = document.createElement('canvas');
+    wrapper.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    let width, height, dpr;
+    let nodes = [];
+    let traces = [];
+    let pulses = [];
+
+    const CYAN = '0, 210, 255';
+    const CELL = 90; // taille approximative des cellules de la grille
+
+    function resize() {
+        dpr = window.devicePixelRatio || 1;
+        width = wrapper.clientWidth;
+        height = wrapper.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildGrid();
+    }
+
+    function buildGrid() {
+        nodes = [];
+        traces = [];
+        pulses = [];
+
+        const cols = Math.ceil(width / CELL) + 1;
+        const rows = Math.ceil(height / CELL) + 1;
+
+        // Grille de jonctions avec un léger décalage aléatoire (aspect PCB)
+        const grid = [];
+        for (let r = 0; r < rows; r++) {
+            grid[r] = [];
+            for (let c = 0; c < cols; c++) {
+                const jitter = CELL * 0.18;
+                const x = c * CELL + (Math.random() - 0.5) * jitter;
+                const y = r * CELL + (Math.random() - 0.5) * jitter;
+                const node = { x, y, pulse: Math.random() * Math.PI * 2 };
+                grid[r][c] = node;
+                if (Math.random() < 0.35) nodes.push(node); // toutes les jonctions ne sont pas visibles
+            }
+        }
+
+        // Traces horizontales et verticales reliant certaines jonctions
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                if (c < cols - 1 && Math.random() < 0.55) {
+                    traces.push({ a: grid[r][c], b: grid[r][c + 1] });
+                }
+                if (r < rows - 1 && Math.random() < 0.55) {
+                    traces.push({ a: grid[r][c], b: grid[r + 1][c] });
+                }
+            }
+        }
+
+        // Impulsions lumineuses qui voyagent le long de traces aléatoires
+        const pulseCount = Math.max(6, Math.round((width * height) / 90000));
+        for (let i = 0; i < pulseCount; i++) {
+            pulses.push(spawnPulse());
+        }
+    }
+
+    function spawnPulse() {
+        const trace = traces[Math.floor(Math.random() * traces.length)];
+        return trace ? { trace, t: Math.random(), speed: 0.0025 + Math.random() * 0.004 } : null;
+    }
+
+    function step(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        // traces statiques
+        ctx.strokeStyle = `rgba(${CYAN}, 0.12)`;
+        ctx.lineWidth = 1;
+        for (const t of traces) {
+            ctx.beginPath();
+            ctx.moveTo(t.a.x, t.a.y);
+            ctx.lineTo(t.b.x, t.b.y);
+            ctx.stroke();
+        }
+
+        // jonctions pulsantes
+        for (const n of nodes) {
+            const glow = 0.35 + Math.sin(time * 0.0015 + n.pulse) * 0.25;
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(${CYAN}, ${Math.max(glow, 0.1)})`;
+            ctx.shadowColor = `rgba(${CYAN}, 0.9)`;
+            ctx.shadowBlur = 5;
+            ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        // impulsions voyageuses
+        for (let i = 0; i < pulses.length; i++) {
+            const p = pulses[i];
+            if (!p || !p.trace) { pulses[i] = spawnPulse(); continue; }
+            p.t += p.speed;
+            if (p.t >= 1) { pulses[i] = spawnPulse(); continue; }
+
+            const { a, b } = p.trace;
+            const x = a.x + (b.x - a.x) * p.t;
+            const y = a.y + (b.y - a.y) * p.t;
+
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(${CYAN}, 0.95)`;
+            ctx.shadowColor = `rgba(${CYAN}, 1)`;
+            ctx.shadowBlur = 8;
+            ctx.arc(x, y, 2.2, 0, Math.PI * 2);
             ctx.fill();
         }
         ctx.shadowBlur = 0;
