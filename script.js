@@ -303,6 +303,17 @@ document.addEventListener('DOMContentLoaded', () => {
             setLanguage(e.target.value);
         });
     }
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    if (mobileMenu && navLinks) {
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    }
 });
 
 function getNestedValue(obj, path) {
@@ -397,16 +408,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
         const target = document.querySelector(targetId);
         if (!target) return;
 
-        target.style.transition = 'opacity 0.3s ease';
-        target.style.opacity = '0.3';
-
-        setTimeout(() => {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-            setTimeout(() => {
-                target.style.opacity = '1';
-            }, 400);
-        }, 150);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 });
 
